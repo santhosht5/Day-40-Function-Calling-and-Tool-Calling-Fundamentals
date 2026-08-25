@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyRoute AI — Next-Gen Flight Booking & AI Travel Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --brand-navy: #0A192F;
+      --brand-blue: #0284C7;
+      --brand-blue-hover: #0369A1;
+      --brand-light-blue: #F0F9FF;
+      --brand-gold: #D97706;
+      --brand-gold-light: #FEF3C7;
+      --bg-canvas: #F8FAFC;
+      --card-white: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #64748B;
+      --border-subtle: #E2E8F0;
+      --border-active: #0284C7;
+      --shadow-card: 0 10px 30px -5px rgba(10, 25, 47, 0.08);
+      --shadow-hover: 0 16px 36px -6px rgba(10, 25, 47, 0.12);
+      --radius-xl: 18px;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NOTICE BAR */
+    .top-utility-bar {
+      background: var(--brand-navy);
+      color: #94A3B8;
+      font-size: 0.76rem;
+      padding: 6px 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* MAIN HEADER */
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .header-brand { display: flex; align-items: center; gap: 2.5rem; }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand-navy);
+    }
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0A192F, #0284C7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+    .brand-text { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em; }
+    .brand-text span { color: var(--brand-blue); }
+    .brand-badge {
+      font-size: 0.65rem;
+      background: var(--brand-gold-light);
+      color: var(--brand-gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+
+    .main-navigation { display: flex; align-items: center; gap: 8px; }
+    .nav-btn-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn-tab:hover { background: #F1F5F9; color: var(--text-dark); }
+    .nav-btn-tab.active {
+      background: var(--brand-light-blue);
+      color: var(--brand-blue);
+      border-color: #BAE6FD;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .badge-counter {
+      background: var(--brand-blue);
+      color: white;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .btn-copilot-pill {
+      background: linear-gradient(135deg, #0A192F, #0284C7);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      transition: all 0.15s;
+    }
+    .btn-copilot-pill:hover { transform: translateY(-1px); }
+
+    /* HERO BANNER SECTION */
+    .hero-banner-section {
+      background: linear-gradient(135deg, #0A192F 0%, #0F2942 60%, #1E3A5F 100%);
+      color: white;
+      padding: 3rem 2rem 6.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero-heading { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.02em; }
+    .hero-subheading { font-size: 0.92rem; color: #94A3B8; margin-top: 6px; }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1220px;
+      width: 100%;
+      margin: -4.5rem auto 4rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* SEARCH CARD */
+    .search-card-panel {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 2rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* RADIO SELECTOR */
+    .trip-mode-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .trip-mode-radios { display: flex; gap: 20px; }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: inline-block;
+      position: relative;
+    }
+    .radio-option.active .radio-circle {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+      box-shadow: inset 0 0 0 3px white;
+    }
+
+    /* SEGMENTED INPUT GRID */
+    .segmented-inputs-row {
+      display: grid;
+      grid-template-columns: 1.4fr auto 1.4fr 1.1fr 1.1fr 1.2fr;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background: white;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .input-cell {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      border-right: 1.5px solid var(--border-subtle);
+      transition: background 0.15s;
+    }
+    .input-cell:last-child { border-right: none; }
+    .input-cell:hover { background: #F8FAFC; }
+    .cell-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+    .cell-main-text {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+    .cell-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .btn-swap-ports {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--brand-blue);
+      font-weight: 900;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+    .btn-swap-ports:hover { transform: translate(-50%, -50%) rotate(180deg) scale(1.1); background: var(--brand-light-blue); }
+
+    /* SMART FARE PILLS */
+    .smart-fares-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .fare-chip {
+      border: 1px solid var(--border-subtle);
+      background: white;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .fare-chip .chip-sub { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; }
+    .fare-chip.active {
+      border-color: var(--brand-blue);
+      background: var(--brand-light-blue);
+      color: var(--brand-blue);
+    }
+    .fare-chip.active .chip-sub { color: var(--brand-blue); font-weight: 600; }
+
+    /* SEARCH ACTION BUTTON */
+    .search-cta-bar { display: flex; justify-content: center; margin-top: 0.5rem; }
+    .btn-search-dispatch {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: white;
+      border: none;
+      padding: 14px 60px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      transition: all 0.2s;
+    }
+    .btn-search-dispatch:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(2, 132, 199, 0.45); }
+
+    /* FLIGHT RESULTS VIEW */
+    .results-display-zone { margin-top: 2.5rem; display: none; }
+    .dest-radar-briefing {
+      background: linear-gradient(135deg, #0A192F 0%, #1E3A5F 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .flight-card-unit {
+      background: white;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+    .flight-card-unit:hover { border-color: #93C5FD; box-shadow: var(--shadow-hover); }
+
+    .unit-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .airline-meta-group { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+    .airline-badge-logo { width: 44px; height: 44px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+
+    .route-timeline-cluster { display: flex; align-items: center; gap: 24px; flex: 1; justify-content: center; min-width: 280px; }
+    .timeline-node-time { font-size: 1.5rem; font-weight: 900; color: #0F172A; }
+    .timeline-node-code { font-size: 0.85rem; font-weight: 700; color: var(--brand-blue); }
+
+    .flight-fare-cluster { text-align: right; min-width: 170px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .flight-price-huge { font-size: 1.7rem; font-weight: 900; color: #0F172A; }
+
+    .btn-book-action {
+      background: var(--brand-blue);
+      color: white;
+      border: none;
+      padding: 9px 24px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-book-action:hover { background: var(--brand-blue-hover); transform: translateY(-1px); }
+
+    /* MY TRIPS VIEW */
+    .trips-display-zone { display: none; margin-top: 2rem; }
+
+    /* FLOATING AI COPILOT */
+    .copilot-fab-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0A192F, #0284C7);
+      color: white;
+      border: none;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .copilot-fab-btn:hover { transform: scale(1.08); }
+    .copilot-status-dot { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; background: #10B981; border: 2px solid white; border-radius: 50%; }
+
+    /* COPILOT DRAWER */
+    .copilot-drawer {
+      display: none;
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      width: 460px;
+      max-width: calc(100vw - 32px);
+      height: 620px;
+      max-height: calc(100vh - 120px);
+      background: white;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-hover);
+      z-index: 100;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #0A192F, #0284C7);
+      color: white;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .btn-close-chat { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    .chat-body-stream { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #F8FAFC; }
+    .msg-bubble { max-width: 86%; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; }
+    .msg-bubble.user { align-self: flex-end; background: var(--brand-blue); color: white; border-bottom-right-radius: 2px; }
+    .msg-bubble.ai { align-self: flex-start; background: white; border: 1px solid var(--border-subtle); color: #0F172A; border-bottom-left-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .tool-execution-chip { display: inline-block; background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-weight: 600; margin-bottom: 6px; }
+
+    .quick-prompts-bar { padding: 8px 12px; background: white; border-top: 1px solid var(--border-subtle); display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+    .quick-prompt-btn { background: #F1F5F9; border: 1px solid var(--border-subtle); padding: 4px 10px; border-radius: 14px; font-size: 0.76rem; font-weight: 600; color: #334155; cursor: pointer; flex-shrink: 0; }
+    .quick-prompt-btn:hover { background: var(--brand-light-blue); color: var(--brand-blue); border-color: #93C5FD; }
+
+    .chat-input-bar { padding: 10px 12px; background: white; border-top: 1px solid var(--border-subtle); display: flex; gap: 8px; }
+    .chat-text-input { flex: 1; padding: 9px 12px; border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); font-family: inherit; font-size: 0.9rem; outline: none; }
+    .chat-text-input:focus { border-color: var(--brand-blue); }
+    .btn-send-msg { background: var(--brand-blue); color: white; border: none; padding: 0 16px; border-radius: var(--radius-md); font-weight: 800; cursor: pointer; }
+
+    /* MODAL BASE */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.6); backdrop-filter: blur(3px); z-index: 200; align-items: center; justify-content: center; }
+    .modal-content-card { background: white; width: 90%; max-width: 500px; border-radius: var(--radius-xl); padding: 1.75rem; box-shadow: var(--shadow-hover); }
+    .city-picker-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; margin-top: 1rem; }
+    .city-picker-item { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .city-picker-item:hover { background: var(--brand-light-blue); border-color: var(--brand-blue); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-utility-bar">
+    <div>✈️ SkyRoute AI Aviation Network • Real-time Multi-Tool Flight Dispatch</div>
+    <div>Live UTC Engine Online 🌐</div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header>
+    <div class="header-brand">
+      <a href="#" class="brand-cluster" onclick="location.reload()">
+        <div class="brand-icon-box">✈️</div>
+        <div>
+          <div class="brand-text">Sky<span>Route</span> <span class="brand-badge">AI 2.0</span></div>
+        </div>
+      </a>
+
+      <nav class="main-navigation">
+        <button class="nav-btn-tab active" id="tab-btn-flights" onclick="showView('flights')">
+          <span>🔍</span>
+          <span>Flights</span>
+        </button>
+        <button class="nav-btn-tab" id="tab-btn-trips" onclick="showView('trips')">
+          <span>🎫</span>
+          <span>My Trips</span>
+          <span class="badge-counter" id="badge-trips-count">1</span>
+        </button>
+        <button class="nav-btn-tab" id="tab-btn-radar" onclick="showView('radar')">
+          <span>🌤️</span>
+          <span>Live Radar</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-copilot-pill" onclick="toggleCopilot()">
+        <span>🤖</span>
+        <span>AI Travel Copilot</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero-banner-section">
+    <h1 class="hero-heading">AI-Powered Flight Search & Smart Travel Assistant</h1>
+    <p class="hero-subheading">Seamlessly explore real-time routes, live airport meteorological radar, currency exchange, and ticket bookings.</p>
+  </div>
+
+  <!-- MAIN SEARCH APP CONTAINER -->
+  <main>
+    <div class="search-card-panel">
+      
+      <!-- TOP RADIO CONTROLS -->
+      <div class="trip-mode-strip">
+        <div class="trip-mode-radios">
+          <label class="radio-option active" onclick="setTripType(this, 'oneway')">
+            <span class="radio-circle"></span>
+            <span>One Way</span>
+          </label>
+          <label class="radio-option" onclick="setTripType(this, 'roundtrip')">
+            <span class="radio-circle"></span>
+            <span>Round Trip</span>
+          </label>
+          <label class="radio-option" onclick="setTripType(this, 'multicity')">
+            <span class="radio-circle"></span>
+            <span>Multi-City</span>
+          </label>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Global & Domestic Flight Dispatch</div>
+      </div>
+
+      <!-- SEGMENTED INPUT BOX -->
+      <div class="segmented-inputs-row">
+        
+        <!-- FROM BOX -->
+        <div class="input-cell" onclick="openAirportSelector('origin')">
+          <div class="cell-title">Origin Airport</div>
+          <div class="cell-main-text" id="view-origin-city">Delhi</div>
+          <div class="cell-subtitle" id="view-origin-sub">DEL, Indira Gandhi Intl Airport India</div>
+        </div>
+
+        <!-- SWAP BUTTON -->
+        <div style="position: relative; width: 0;">
+          <button class="btn-swap-ports" onclick="swapAirports(event)" title="Swap Origin & Destination">⇄</button>
+        </div>
+
+        <!-- TO BOX -->
+        <div class="input-cell" onclick="openAirportSelector('destination')">
+          <div class="cell-title">Destination Airport</div>
+          <div class="cell-main-text" id="view-dest-city">Bengaluru</div>
+          <div class="cell-subtitle" id="view-dest-sub">BLR, Kempegowda International Airport</div>
+        </div>
+
+        <!-- DEPARTURE DATE -->
+        <div class="input-cell" onclick="openCalendarPicker()">
+          <div class="cell-title">Departure Date ▾</div>
+          <div>
+            <span class="cell-main-text" id="view-dep-day">26</span>
+            <span style="font-weight: 800; font-size: 0.95rem;" id="view-dep-month">Aug'26</span>
+          </div>
+          <div class="cell-subtitle" id="view-dep-dayname">Wednesday</div>
+          <input type="date" id="native-date-selector" style="display: none;" onchange="onDatePicked(this.value)">
+        </div>
+
+        <!-- RETURN DATE -->
+        <div class="input-cell" onclick="setTripType(document.querySelectorAll('.radio-option')[1], 'roundtrip')">
+          <div class="cell-title">Return Date ▾</div>
+          <div class="cell-subtitle" style="margin-top: 6px; color: #94A3B8;">Add return flight for round-trip savings</div>
+        </div>
+
+        <!-- TRAVELERS & CABIN CLASS -->
+        <div class="input-cell" onclick="rotateTravelerCount()">
+          <div class="cell-title">Travelers & Class ▾</div>
+          <div>
+            <span class="cell-main-text" id="view-pax-num">1</span>
+            <span style="font-weight: 800; font-size: 0.95rem;">Traveler</span>
+          </div>
+          <div class="cell-subtitle">Economy / Premium</div>
+        </div>
+
+      </div>
+
+      <!-- SMART FARE OPTIONS -->
+      <div class="smart-fares-wrap">
+        <div class="fare-chip active" onclick="activateFareChip(this)">
+          <div>Regular Flyer</div>
+          <div class="chip-sub">Standard commercial fares</div>
+        </div>
+        <div class="fare-chip" onclick="activateFareChip(this)">
+          <div>Student Pass</div>
+          <div class="chip-sub">Extra baggage allowance</div>
+        </div>
+        <div class="fare-chip" onclick="activateFareChip(this)">
+          <div>Armed Forces</div>
+          <div class="chip-sub">Special tariff discounts</div>
+        </div>
+        <div class="fare-chip" onclick="activateFareChip(this)">
+          <div>Corporate / GST</div>
+          <div class="chip-sub">Business tax invoice</div>
+        </div>
+        <div class="fare-chip" onclick="activateFareChip(this)">
+          <div>Senior Citizen</div>
+          <div class="chip-sub">Priority boarding included</div>
+        </div>
+      </div>
+
+      <!-- SEARCH DISPATCH BUTTON -->
+      <div class="search-cta-bar">
+        <button class="btn-search-dispatch" onclick="triggerSearchExecution()">
+          🚀 SEARCH FLIGHTS
+        </button>
+      </div>
+
+    </div>
+
+    <!-- FLIGHT RESULTS VIEW (EXPANDS BELOW) -->
+    <div class="results-display-zone" id="results-display-zone">
+      <!-- DESTINATION METEOROLOGICAL RADAR BRIEFING -->
+      <div class="dest-radar-briefing" id="radar-briefing-card">
+        <div>
+          <div style="font-size: 0.72rem; color: #93C5FD; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">Live Destination Intelligence Feed</div>
+          <div style="font-size: 1.35rem; font-weight: 900;" id="radar-banner-city">Bengaluru (BLR)</div>
+          <div style="font-size: 0.85rem; color: #CBD5E1;" id="radar-banner-time">Local Time: 05:30 PM (UTC+05:30)</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="font-size: 2.2rem;" id="radar-banner-icon">☁️</div>
+          <div>
+            <div style="font-size: 1.8rem; font-weight: 900;" id="radar-banner-temp">24.8°C</div>
+            <div style="font-size: 0.82rem; color: #E2E8F0;" id="radar-banner-desc">Overcast • Humidity: 72%</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 900;">Available Flights (<span id="results-counter">4</span>)</h3>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Real-time dispatch schedules & fares</div>
+      </div>
+
+      <div id="flight-cards-target">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- MY TRIPS & BOARDING PASSES VIEW -->
+    <div class="trips-display-zone" id="trips-display-zone">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2 style="font-size: 1.6rem; font-weight: 900;">My Confirmed Boarding Passes</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Active electronic tickets, seat allocations, and PNR references.</p>
+        </div>
+        <button class="nav-btn-tab" onclick="loadMyTrips()">🔄 Refresh Tickets</button>
+      </div>
+
+      <div id="trips-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.25rem;">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FLOATING AI COPILOT FAB -->
+  <button class="copilot-fab-btn" onclick="toggleCopilot()" title="Open SkyRoute AI Copilot">
+    🤖
+    <div class="copilot-status-dot"></div>
+  </button>
+
+  <!-- AI COPILOT DRAWER -->
+  <div class="copilot-drawer" id="copilot-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>🤖</span>
+        <span>SkyRoute AI Travel Copilot</span>
+      </div>
+      <button class="btn-close-chat" onclick="toggleCopilot()">&times;</button>
+    </div>
+
+    <div class="chat-body-stream" id="chat-stream-box">
+      <div class="msg-bubble ai">
+        👋 Welcome! I am your <b>SkyRoute AI Travel Copilot</b>. I can search flight routes, book confirmed tickets with seat assignments, check live weather (e.g. <i>'weather in Chitradurga'</i>), convert currencies, and cancel bookings. What can I do for you today?
+      </div>
+    </div>
+
+    <div class="quick-prompts-bar">
+      <button class="quick-prompt-btn" onclick="askAiCopilot('Search flights from Delhi to Bengaluru for 1 adult')">✈️ Delhi to BLR</button>
+      <button class="quick-prompt-btn" onclick="askAiCopilot('Book ticket on 6E-2051 for Alex Morgan from Delhi to Bengaluru')">🎫 Book Flight 6E-2051</button>
+      <button class="quick-prompt-btn" onclick="askAiCopilot('What is the current weather in Chitradurga')">🌤️ Chitradurga Weather</button>
+      <button class="quick-prompt-btn" onclick="askAiCopilot('Show tickets which are booked')">📋 My Bookings</button>
+      <button class="quick-prompt-btn" onclick="askAiCopilot('Cancel all booking tickets')">❌ Cancel All</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" id="copilot-text-box" class="chat-text-input" placeholder="Ask AI: 'Book flight to Bengaluru'...">
+      <button class="btn-send-msg" onclick="sendCopilotQuery()">Send</button>
+    </div>
+  </div>
+
+  <!-- AIRPORT SELECTOR MODAL -->
+  <div class="modal-backdrop" id="airport-modal" onclick="closeModalIfBackdrop(event, 'airport-modal')">
+    <div class="modal-content-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="modal-airport-title" style="font-weight: 800;">Select Airport</h3>
+        <button style="background: none; border: none; font-size: 1.5rem; cursor: pointer;" onclick="document.getElementById('airport-modal').style.display='none'">&times;</button>
+      </div>
+      <input type="text" id="airport-filter-box" class="chat-text-input" style="width: 100%; margin-top: 12px;" placeholder="Search airport name, code, or city..." oninput="filterAirports(this.value)">
+      <div class="city-picker-list" id="airports-options-box">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let originCode = 'DEL';
+    let destCode = 'BLR';
+    let paxCount = 1;
+    let cabinType = 'economy';
+    let airportPickTarget = 'origin';
+
+    const AIRPORTS_REGISTRY = [
+      { code: 'DEL', city: 'Delhi', airport: 'Indira Gandhi Intl Airport India', flag: '🇮🇳' },
+      { code: 'BLR', city: 'Bengaluru', airport: 'Kempegowda International Airport', flag: '🇮🇳' },
+      { code: 'BOM', city: 'Mumbai', airport: 'Chhatrapati Shivaji Maharaj Intl', flag: '🇮🇳' },
+      { code: 'MAA', city: 'Chennai', airport: 'Chennai International Airport', flag: '🇮🇳' },
+      { code: 'HYD', city: 'Hyderabad', airport: 'Rajiv Gandhi International Airport', flag: '🇮🇳' },
+      { code: 'CCU', city: 'Kolkata', airport: 'Netaji Subhash Chandra Bose Intl', flag: '🇮🇳' },
+      { code: 'GOI', city: 'Goa', airport: 'Dabolim / Manohar International', flag: '🇮🇳' },
+      { code: 'JFK', city: 'New York', airport: 'John F. Kennedy Intl Airport', flag: '🇺🇸' },
+      { code: 'LHR', city: 'London', airport: 'London Heathrow Airport', flag: '🇬🇧' },
+      { code: 'HND', city: 'Tokyo', airport: 'Tokyo Haneda International', flag: '🇯🇵' },
+      { code: 'PEK', city: 'Beijing', airport: 'Beijing Capital International', flag: '🇨🇳' },
+      { code: 'DXB', city: 'Dubai', airport: 'Dubai International Airport', flag: '🇦🇪' },
+      { code: 'SIN', city: 'Singapore', airport: 'Singapore Changi Airport', flag: '🇸🇬' },
+      { code: 'CDG', city: 'Paris', airport: 'Paris Charles de Gaulle', flag: '🇫🇷' },
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadMyTrips();
+      renderAirportsList('');
+    });
+
+    function showView(view) {
+      document.getElementById('results-display-zone').style.display = (view === 'flights' || view === 'results') ? 'block' : 'none';
+      document.getElementById('trips-display-zone').style.display = (view === 'trips') ? 'block' : 'none';
+
+      document.getElementById('tab-btn-flights').classList.toggle('active', view === 'flights' || view === 'results');
+      document.getElementById('tab-btn-trips').classList.toggle('active', view === 'trips');
+      document.getElementById('tab-btn-radar').classList.toggle('active', view === 'radar');
+
+      if (view === 'flights') {
+        triggerSearchExecution();
+      } else if (view === 'trips') {
+        loadMyTrips();
+      } else if (view === 'radar') {
+        askAiCopilot(`What is the weather and local time in ${destCode}`);
+        toggleCopilot();
+      }
+    }
+
+    function toggleCopilot() {
+      const d = document.getElementById('copilot-drawer');
+      d.style.display = (d.style.display === 'flex') ? 'none' : 'flex';
+      if (d.style.display === 'flex') document.getElementById('copilot-text-box').focus();
+    }
+
+    function setTripType(el, type) {
+      document.querySelectorAll('.radio-option').forEach(r => r.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function activateFareChip(el) {
+      document.querySelectorAll('.fare-chip').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function swapAirports(e) {
+      e.stopPropagation();
+      const tmp = originCode;
+      originCode = destCode;
+      destCode = tmp;
+
+      const oObj = AIRPORTS_REGISTRY.find(c => c.code === originCode) || { city: originCode, airport: originCode };
+      const dObj = AIRPORTS_REGISTRY.find(c => c.code === destCode) || { city: destCode, airport: destCode };
+
+      document.getElementById('view-origin-city').textContent = oObj.city;
+      document.getElementById('view-origin-sub').textContent = `${oObj.code}, ${oObj.airport}`;
+      document.getElementById('view-dest-city').textContent = dObj.city;
+      document.getElementById('view-dest-sub').textContent = `${dObj.code}, ${dObj.airport}`;
+    }
+
+    function openAirportSelector(target) {
+      airportPickTarget = target;
+      document.getElementById('modal-airport-title').textContent = target === 'origin' ? 'Select Origin Airport' : 'Select Destination Airport';
+      document.getElementById('airport-modal').style.display = 'flex';
+    }
+
+    function renderAirportsList(filter) {
+      const box = document.getElementById('airports-options-box');
+      box.innerHTML = '';
+      const filtered = AIRPORTS_REGISTRY.filter(c => c.city.toLowerCase().includes(filter.toLowerCase()) || c.code.toLowerCase().includes(filter.toLowerCase()));
+      filtered.forEach(c => {
+        box.innerHTML += `
+          <div class="city-picker-item" onclick="chooseAirport('${c.code}', '${c.city}', '${c.airport}')">
+            <div>
+              <div style="font-weight: 800; font-size: 0.95rem;">${c.flag} ${c.city} (${c.code})</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">${c.airport}</div>
+            </div>
+            <span style="font-weight: 800; color: var(--brand-blue);">${c.code}</span>
+          </div>
+        `;
+      });
+    }
+
+    function filterAirports(val) { renderAirportsList(val); }
+
+    function chooseAirport(code, city, airport) {
+      if (airportPickTarget === 'origin') {
+        originCode = code;
+        document.getElementById('view-origin-city').textContent = city;
+        document.getElementById('view-origin-sub').textContent = `${code}, ${airport}`;
+      } else {
+        destCode = code;
+        document.getElementById('view-dest-city').textContent = city;
+        document.getElementById('view-dest-sub').textContent = `${code}, ${airport}`;
+      }
+      document.getElementById('airport-modal').style.display = 'none';
+    }
+
+    function openCalendarPicker() {
+      document.getElementById('native-date-selector').showPicker();
+    }
+
+    function onDatePicked(val) {
+      if (!val) return;
+      const d = new Date(val);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      document.getElementById('view-dep-day').textContent = d.getDate();
+      document.getElementById('view-dep-month').textContent = `${months[d.getMonth()]}'${String(d.getFullYear()).slice(2)}`;
+      document.getElementById('view-dep-dayname').textContent = days[d.getDay()];
+    }
+
+    function rotateTravelerCount() {
+      paxCount = (paxCount % 3) + 1;
+      document.getElementById('view-pax-num').textContent = paxCount;
+    }
+
+    function closeModalIfBackdrop(e, id) {
+      if (e.target.id === id) document.getElementById(id).style.display = 'none';
+    }
+
+    // SEARCH & RADAR EXECUTION
+    async function triggerSearchExecution() {
+      document.getElementById('results-display-zone').style.display = 'block';
+      const container = document.getElementById('flight-cards-target');
+      container.innerHTML = '<div style="padding: 2rem; text-align: center;">⚡ Dispatching real-time airline search & weather radar...</div>';
+
+      fetchLiveDestBriefing(destCode);
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: `search flights from ${originCode} to ${destCode} for ${paxCount} adult in ${cabinType}`,
+          engine: 'offline'
+        })
+      });
+      const data = await res.json();
+      container.innerHTML = '';
+
+      const flightRes = (data.tool_results || []).find(r => r.tool_name === 'search_flights');
+      if (flightRes && flightRes.result && flightRes.result.flights) {
+        const flights = flightRes.result.flights;
+        document.getElementById('results-counter').textContent = flights.length;
+
+        flights.forEach(f => {
+          container.innerHTML += `
+            <div class="flight-card-unit">
+              <div class="unit-top-row">
+                <div class="airline-meta-group">
+                  <div class="airline-badge-logo">${f.airline_logo}</div>
+                  <div>
+                    <div style="font-weight: 900; font-size: 1.05rem;">${f.airline}</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted); font-family: monospace;">${f.flight_number} • ${f.aircraft}</div>
+                  </div>
+                </div>
+
+                <div class="route-timeline-cluster">
+                  <div style="text-align: center;">
+                    <div class="timeline-node-time">${f.departure_time}</div>
+                    <div class="timeline-node-code">${f.origin_code}</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">${f.origin_city}</div>
+                  </div>
+
+                  <div style="text-align: center;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">${f.duration}</span>
+                    <div style="width: 100px; height: 2px; background: #CBD5E1; position: relative; margin: 6px auto;">
+                      <span style="position: absolute; top: -9px; left: 45%; color: var(--brand-blue); font-size: 12px;">✈</span>
+                    </div>
+                    <span style="background: #DCFCE7; color: #166534; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">${f.flight_type}</span>
+                  </div>
+
+                  <div style="text-align: center;">
+                    <div class="timeline-node-time">${f.arrival_time}</div>
+                    <div class="timeline-node-code">${f.destination_code}</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">${f.destination_city}</div>
+                  </div>
+                </div>
+
+                <div class="flight-fare-cluster">
+                  <div class="flight-price-huge">$${f.price_per_passenger_usd} <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">/ adult</span></div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">+ $${f.taxes_and_fees_usd} Taxes & Fees</div>
+                  <button class="btn-book-action" onclick="quickBookTicket('${f.flight_number}', '${f.airline}', '${f.origin_city} (${f.origin_code})', '${f.destination_city} (${f.destination_code})')">
+                    CONFIRM & BOOK
+                  </button>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); border-top: 1px dashed #E2E8F0; padding-top: 8px;">
+                <div>🧳 ${f.baggage_allowance} • 🍽️ In-flight Dining • 🔌 Power Outlets</div>
+                <div style="color: #059669; font-weight: 700;">🟢 Free Cancellation Available</div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    async function fetchLiveDestBriefing(code) {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: `what is the weather and local time in ${code}`,
+          engine: 'offline'
+        })
+      });
+      const data = await res.json();
+      const wRes = (data.tool_results || []).find(r => r.tool_name === 'get_weather');
+      const tRes = (data.tool_results || []).find(r => r.tool_name === 'get_current_time');
+
+      if (wRes && wRes.result) {
+        document.getElementById('radar-banner-temp').textContent = `${wRes.result.temperature_celsius}°C`;
+        document.getElementById('radar-banner-desc').textContent = `${wRes.result.condition} • Humidity: ${wRes.result.humidity_percent}% • Wind: ${wRes.result.wind_speed_kmh} km/h`;
+      }
+      if (tRes && tRes.result) {
+        document.getElementById('radar-banner-city').textContent = `${tRes.result.location}`;
+        document.getElementById('radar-banner-time').textContent = `Local Time: ${tRes.result.local_time_12h} (${tRes.result.utc_offset})`;
+      }
+    }
+
+    async function quickBookTicket(fno, airline, orig, dest) {
+      const passName = prompt(`Enter Primary Traveler Name for ${airline} (${fno}):`, 'Alex Morgan');
+      if (!passName) return;
+
+      const res = await fetch('/api/bookings/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          flight_number: fno,
+          passenger_name: passName,
+          origin: orig,
+          destination: dest,
+          cabin_class: 'Economy',
+          seats: paxCount
+        })
+      });
+      const data = await res.json();
+      loadMyTrips();
+      showView('trips');
+      alert(`🎉 Confirmed! PNR Reference: ${data.booking.booking_ref}\nPassenger: ${data.booking.passenger_name}\nSeat: ${data.booking.seat_assignment}\nGate: ${data.booking.gate}`);
+    }
+
+    async function loadMyTrips() {
+      const res = await fetch('/api/bookings');
+      const data = await res.json();
+      const bookings = data.bookings || [];
+
+      document.getElementById('badge-trips-count').textContent = bookings.length;
+      const grid = document.getElementById('trips-cards-grid');
+      grid.innerHTML = '';
+
+      if (bookings.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; background: white; padding: 3rem; text-align: center; border-radius: 12px; color: var(--text-muted); border: 1px solid var(--border-subtle);">
+          <h3>No Active Boarding Passes</h3>
+          <p style="margin-top: 6px;">Search flights and book to view your electronic boarding passes here.</p>
+        </div>`;
+        return;
+      }
+
+      bookings.forEach(b => {
+        grid.innerHTML += `
+          <div style="background: white; border: 1.5px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; box-shadow: var(--shadow-card);">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #CBD5E1; padding-bottom: 8px; margin-bottom: 10px;">
+              <span style="font-weight: 900; color: #0F172A;">${b.airline_logo || '✈️'} ${b.airline} (${b.flight_number})</span>
+              <span style="font-family: monospace; font-weight: 800; background: var(--brand-gold-light); color: var(--brand-gold); padding: 2px 8px; border-radius: 4px;">${b.booking_ref}</span>
+            </div>
+            <div style="font-size: 1.1rem; font-weight: 900; margin-bottom: 4px;">${b.passenger_name}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">${b.origin} ➔ ${b.destination}</div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); background: #F8FAFC; padding: 10px; border-radius: 8px; text-align: center; font-size: 0.8rem;">
+              <div><span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase;">Seat</span><br><b>${b.seat_assignment}</b></div>
+              <div><span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase;">Gate</span><br><b>${b.gate}</b></div>
+              <div><span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase;">Group</span><br><b>${b.boarding_group || 'Grp 2'}</b></div>
+              <div><span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase;">Status</span><br><b style="color: #059669;">CONFIRMED</b></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+              <div style="font-size: 1rem; font-weight: 900; color: #166534;">$${b.total_price_usd} USD</div>
+              <button style="background: #FEE2E2; color: #DC2626; border: 1px solid #FECACA; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;" onclick="cancelTripTicket('${b.booking_ref}')">
+                ❌ Cancel Ticket
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    async function cancelTripTicket(pnr) {
+      if (!confirm(`Cancel trip ${pnr} and process refund?`)) return;
+      const res = await fetch('/api/bookings/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ booking_ref: pnr })
+      });
+      const data = await res.json();
+      loadMyTrips();
+      alert(`✅ ${data.message}`);
+    }
+
+    // AI COPILOT
+    function askAiCopilot(text) {
+      document.getElementById('copilot-text-box').value = text;
+      sendCopilotQuery();
+      if (document.getElementById('copilot-drawer').style.display !== 'flex') toggleCopilot();
+    }
+
+    async function sendCopilotQuery() {
+      const input = document.getElementById('copilot-text-box');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const log = document.getElementById('chat-stream-box');
+      log.innerHTML += `<div class="msg-bubble user">${text}</div>`;
+      log.scrollTop = log.scrollHeight;
+
+      const typingId = 'typing-' + Date.now();
+      log.innerHTML += `<div class="msg-bubble ai" id="${typingId}"><i>🤖 Orchestrating multi-tool models...</i></div>`;
+      log.scrollTop = log.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: text,
+            engine: 'offline'
+          })
+        });
+        const data = await res.json();
+
+        let toolTags = '';
+        if (data.tool_calls && data.tool_calls.length > 0) {
+          toolTags = data.tool_calls.map(t => `<span class="tool-execution-chip">⚡ ${t.name}</span>`).join(' ') + '<br>';
+        }
+
+        const msgEl = document.getElementById(typingId);
+        if (msgEl) {
+          msgEl.innerHTML = toolTags + marked.parse(data.final_response || '');
+        }
+
+        if (data.tool_calls && data.tool_calls.some(t => t.name === 'book_ticket' || t.name === 'cancel_booking')) {
+          loadMyTrips();
+        }
+      } catch (err) {
+        const msgEl = document.getElementById(typingId);
+        if (msgEl) msgEl.innerHTML = `❌ Error: ${err.message}`;
+      } finally {
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+    document.getElementById('copilot-text-box').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendCopilotQuery();
+    });
+  </script>
+</body>
+</html>
